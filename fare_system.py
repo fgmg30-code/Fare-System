@@ -1,5 +1,5 @@
 # CS3 Pair Assessment: Fare System
-# Authors: Ruzelle Joy T. Barluado
+# Authors: Freya Gabrielle M. Gayatin | Ruzelle Joy T. Barluado
 # Section: 9-Sodium
 
 from abc import ABC, abstractmethod
@@ -38,6 +38,42 @@ class Vehicle(ABC):
         pass
     
 # ===== Jeepney class (Developer A) =====
+
+class Jeepney(Vehicle):
+    def __init__(self, plate_number, capacity, route):
+        super().__init__(plate_number, capacity)
+        self.__route = route
+
+    def get_route(self):
+        return self.__route
+
+    def set_route(self, route):
+        self.__route = route
+
+    def compute_fare(self, distance_km):
+        if distance_km <= 4:
+            return 13.00
+        return round(13.00 + (distance_km - 4) * 1.80, 2)
+
+    def describe(self):
+        return(f"Jeepney {self.get_plate_number()} | "
+               f"Route: {self.__route} | Seats: {self.get_capacity()}")
+
+j = Jeepney("ABC 123", 16, "Cubao - Quiapo")
+# Jeepney ABC 123 |Route: Cubao - Quiapo | Seats: 16
+
+print(f"{j.compute_fare(2):.2f}") #13.00
+print(f"{j.compute_fare(4):.2f}") #13.00
+print(f"{j.compute_fare(5):.2f}") #14.80
+print(f"{j.compute_fare(10):.2f}") #23.80
+print(f"{j.compute_fare(4.5):.2f}") #13.90
+
+print(j.get_route()) # Cubao - Quiapo
+j.set_route("Divisor - Taft")
+print(j.get_route()) # Divisor - Taft
+print(j.get_capacity()) # 16 (inherited)
+j.set_capacity(0) # Invalid Capacity
+print(isinstance(j, Vehicle)) #True
 
 # ===== Tricycle class (Developer B) =====
 
