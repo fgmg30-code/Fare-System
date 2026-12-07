@@ -39,38 +39,15 @@ class Vehicle(ABC):
     
 # ===== Jeepney class (Developer A) =====
 
-class Jeepney(Vehicle):
-    """ A jeepney: A Vehicle that also has a route."""
-    
-    def __init__(self, plate_number, capacity, route):
-        # Send plate number and capacity up to Vehicle
-        super().__init__(plate_number, capacity)
-        # Private Attribute: the route this jeepney travels
-        self.__route = route
-
-    def get_route(self):
-        return self.__route
-
-    def set_route(self, route):
-        self.__route = route
-
-    def compute_fare(self, distance_km):
-         13.00 covers the first 4 km
-        if distance_km <= 4: 
-            return 13.00
-        # Add 1.80 for each km after the first 4 km
-        return round(13.00 + (distance_km - 4) * 1.80, 2)
-
-    def describe(self):
-        # Must match required format exactly
-        return(f"Jeepney {self.get_plate_number()} | "
-               f"Route: {self.__route} | Seats: {self.get_capacity()}")
-
 # ===== Tricycle class (Developer B) =====
 
 class Tricycle(Vehicle):
+    """ A tricycle: a Vehicle that also has a barangay."""
+    
     def __init__(self, plate_number, capacity, barangay):
+        #Send capacity and plate number up to Vehicle
         super().__init__(plate_number, capacity)
+        #Private attribute: The barangay this tricycle serves
         self.__barangay = barangay
 
     def get_barangay(self):
@@ -81,29 +58,14 @@ class Tricycle(Vehicle):
 
     def compute_fare(self, distance_km):
         if distance_km <= 2:
+        #20.00 covers the first 2 km
             return 20.00
+        #Add 5.00 for each km after the first 2 km
         return round(20.00 + (distance_km - 2) * 5.00, 2)
 
     def describe(self):
+        #Must match the required format exactly
         return (f"Tricycle {self.get_plate_number()}|"
                 f"Barangay: {self.__barangay} | Seats: {self.get_capacity()}")
-
-t = Tricycle("XYZ 789", 3, "Poblacion")
-
-print(t.describe())
-
-# Tricycle XYZ 789 | Barangay: Poblacion | Seats: 3
-
-print(f"{t.compute_fare(1):.2f}") #20.00
-print(f"{t.compute_fare(2):.2f}") #20.00
-print(f"{t.compute_fare(3):.2f}") #25.00
-print(f"{t.compute_fare(6):.2f}") #40.00
-
-print(t.get_barangay()) #Poblacion
-t.set_barangay("San Isidiro")
-print(t.get_barangay()) #San Isidiro
-print(t.get_capacity()) #3
-t.set_capacity(-1) # Invalid Capacity
-print(isinstance(t, Vehicle)) # True
 
 # ===== Test code (Part 6 only) =====
