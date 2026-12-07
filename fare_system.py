@@ -39,6 +39,33 @@ class Vehicle(ABC):
     
 # ===== Jeepney class (Developer A) =====
 
+class Jeepney(Vehicle):
+    """ A jeepney: A Vehicle that also has a route."""
+    
+    def __init__(self, plate_number, capacity, route):
+        # Send plate number and capacity up to Vehicle
+        super().__init__(plate_number, capacity)
+        # Private Attribute: the route this jeepney travels
+        self.__route = route
+
+    def get_route(self):
+        return self.__route
+
+    def set_route(self, route):
+        self.__route = route
+
+    def compute_fare(self, distance_km):
+         13.00 covers the first 4 km
+        if distance_km <= 4: 
+            return 13.00
+        # Add 1.80 for each km after the first 4 km
+        return round(13.00 + (distance_km - 4) * 1.80, 2)
+
+    def describe(self):
+        # Must match required format exactly
+        return(f"Jeepney {self.get_plate_number()} | "
+               f"Route: {self.__route} | Seats: {self.get_capacity()}")
+
 # ===== Tricycle class (Developer B) =====
 
 class Tricycle(Vehicle):
