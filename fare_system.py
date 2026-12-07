@@ -1,5 +1,5 @@
 # CS3 Pair Assessment: Fare System
-# Authors: Ruzelle Joy T. Barluado
+# Authors: Freya Gabrielle M. Gayatin | Ruzelle Joy T. Barluado
 # Section: 9-Sodium
 
 from abc import ABC, abstractmethod
